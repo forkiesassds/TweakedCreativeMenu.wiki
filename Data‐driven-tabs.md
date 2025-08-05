@@ -3,13 +3,21 @@ Data-driven tabs are added in datapacks. They can add new items to existing tabs
 # Data-driven tab structure
 Data-driven tabs are to be put within `data/[namespace]/itemgroups`, and contain the following structure:
 
-|Field    |Optional|Type                       |Usage                                                            |
-|---------|--------|---------------------------|-----------------------------------------------------------------|
-|`id`     |`false` |Namespaced identifier      |The ID of the tab to target (example: `minecraft:colored_blocks`)|
-|`name`   |`true`  |Translation key (or String)|The name of the tab to be displayed when hovered over            |
-|`icon`   |`true`  |Item stack                 |The icon for the tab to be used                                  |
-|`replace`|`true`  |Boolean                    |Whether or not should the tab contents be replaced               |
-|`entries`|`true`  |Entry list                 |List of entries that should be added to the tab                  |
+|Field      |Optional|Type                       |Usage                                                            |
+|-----------|--------|---------------------------|-----------------------------------------------------------------|
+|`id`       |`false` |Namespaced identifier      |The ID of the tab to target (example: `minecraft:colored_blocks`)|
+|`name`     |`true`  |Translation key (or String)|The name of the tab to be displayed when hovered over            |
+|`icon`     |`true`  |Item stack                 |The icon for the tab to be used                                  |
+|`replace`  |`true`  |Boolean                    |Whether or not should the tab contents be replaced               |
+|`insertion`|`true`  |Insertion object           |Dictates where should the item group be inserted                 |
+|`entries`  |`true`  |Entry list                 |List of entries that should be added to the tab                  |
+
+## Insertion object
+The insertion object contains 2 fields, and they are as follows:
+|Field   |Type                      |Usage                                                      |
+|--------|--------------------------|-----------------------------------------------------------|
+|`order` |Enum (`before` or `after`)|Where should the item group be inserted based on the target|
+|`target`|Namespaced identifier     |The item group to anchor to                                |
 
 # Entry types
 There are 3 types of entry that can be added to the entry list.
@@ -86,6 +94,18 @@ Data structure:
       "count": 1
     }
   ]
+}
+```
+
+## Moving a tab elsewhere
+```json
+{
+  "id": "minecraft:natural_blocks",
+  "replace": false,
+  "insertion": {
+    "order": "before",
+    "target": "minecraft:combat"
+  }
 }
 ```
 

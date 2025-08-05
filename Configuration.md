@@ -15,6 +15,11 @@ There are 3 options within the config file.
 
 **Description:** Whether or not tabs should pop out when hovering, along with the icon being popped out when selected.
 
+## `display_id_advanced_tooltip`
+**Type:** Boolean
+
+**Description:** Whether or not the tab IDs should be shown when Advanced Tooltips are enabled.
+
 ## `tooltip_mode`
 **Type:** Mode enum
 

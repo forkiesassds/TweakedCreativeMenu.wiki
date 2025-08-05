@@ -3,7 +3,7 @@ This page outlines the configuration of the mod. It can be configured through a 
 The configuration is located in the config folder and is called `tweaked_creative_menu.json`. If it doesn't exist then you can safely create it.
 
 # Configuration
-There are 3 options within the config file.
+There are 4 options within the config file.
 
 ## `tab_sounds`
 **Type:** Boolean
